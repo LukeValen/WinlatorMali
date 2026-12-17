@@ -13,7 +13,7 @@
 
 It is built on the Android Bionic runtime (from Pipetto Cripto's Winlator Bionic fork) for faster, cooler, battery-friendly gaming.
 
-> **Status:** Winlator Mali is no longer being updated. **1.2.1 is the final release.** Development has moved to **DXML**, an independent, Mali-specialized Direct3D translation platform. See below.
+> **Status:** Winlator Mali is no longer being updated. **1.2.1 is the final release.** Development continues in **[Orion](https://github.com/GunaCharanTeja/Orion)**, a new app for MediaTek, Snapdragon and other phones, with Steam, GOG and Epic libraries and the **DXML** Direct3D layer built in. Get it from the [Orion releases](https://github.com/GunaCharanTeja/Orion/releases). DXML is described below.
 
 ---
 
