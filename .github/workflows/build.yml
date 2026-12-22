@@ -22,7 +22,7 @@ jobs:
           gh release download bionic-mali-1.1 -R GunaCharanTeja/WinlatorMali -p Winlator-Mali-1.1.apk
           unzip -o Winlator-Mali-1.1.apk 'assets/imagefs*' 'assets/proton*' -d app/src/main || true
           ls -lh app/src/main/assets
-          test -f app/src/main/assets/imagefs.txz
+          cd app/src/main/assets; for f in imagefs proton-10-arm64ec proton-9.0-arm64ec proton-9.0-x86_64; do zstd -dc $f.tzst | xz -T0 -2 > $f.txz && rm $f.tzst || exit 1; done
       - name: Compilar
         run: bash ./gradlew assembleDebug --stacktrace
       - uses: actions/upload-artifact@v4
