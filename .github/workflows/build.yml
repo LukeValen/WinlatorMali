@@ -15,6 +15,14 @@ jobs:
           java-version: 17
       - name: NDK
         run: yes | $ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager "ndk;29.0.14206865"
+      - name: Arquivos do APK original
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release download bionic-mali-1.1 -R GunaCharanTeja/WinlatorMali -p Winlator-Mali-1.1.apk
+          unzip -o Winlator-Mali-1.1.apk 'assets/imagefs*' 'assets/proton*' -d app/src/main || true
+          ls -lh app/src/main/assets
+          test -f app/src/main/assets/imagefs.txz
       - name: Compilar
         run: bash ./gradlew assembleDebug --stacktrace
       - uses: actions/upload-artifact@v4
